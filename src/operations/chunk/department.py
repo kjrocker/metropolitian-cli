@@ -22,7 +22,7 @@ class DepartmentChunker(BaseOperation):
         
         # Set default output directory if not provided
         if 'output' not in args:
-            args['output'] = 'departments/'
+            args['output'] = 'chunks/departments/'
         
         # Check if input file exists
         if not os.path.exists(args['input']):
