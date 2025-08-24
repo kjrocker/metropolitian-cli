@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:metmuseum.github.io)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}
