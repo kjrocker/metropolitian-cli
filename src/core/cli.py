@@ -22,8 +22,10 @@ class CliManager:
     def _register_operations(self):
         """Register all available operations."""
         from ..operations.chunk.size import SizeChunker
+        from ..operations.chunk.department import DepartmentChunker
         
         self.register_operation("chunk", "size", SizeChunker)
+        self.register_operation("chunk", "department", DepartmentChunker)
     
     def register_operation(self, category: str, name: str, operation_class: Type[BaseOperation]):
         """Register an operation class for CLI access."""
