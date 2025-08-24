@@ -237,9 +237,3 @@ met-cli export json --query "department='Paintings'" --output paintings.json
 - `pandas`: Data manipulation
 - `pydantic`: Data validation and serialization
 - `rich`: Rich terminal output
-
-### Optional Dependencies
-- `pyarrow`: Parquet support
-- `requests`: API integration
-- `matplotlib/seaborn`: Visualization
-- `scipy/numpy`: Advanced analytics
