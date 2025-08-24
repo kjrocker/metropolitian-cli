@@ -3,7 +3,8 @@
     "allow": [
       "WebFetch(domain:metmuseum.github.io)",
       "Bash(mkdir:*)",
-      "Bash(touch:*)"
+      "Bash(touch:*)",
+      "Bash(uv run:*)"
     ],
     "deny": [],
     "ask": []

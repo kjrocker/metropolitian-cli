@@ -66,13 +66,19 @@ The tool follows a **plugin-based operation architecture** where each operation 
 ```python
 class NewOperation(BaseOperation):
     def validate_args(self, args: Dict[str, Any]) -> bool:
-        # Implement validation
+        # Handle help request FIRST
+        if 'help' in args:
+            print(self.get_help())
+            return False
+        
+        # Implement validation logic
+        # Set defaults, validate required args, check file paths
     
     def execute(self, args: Dict[str, Any]) -> OperationResult:
         # Implement main logic using pandas
     
     def get_help(self) -> str:
-        # Return help text
+        # Return comprehensive help text with usage, arguments, examples
 ```
 
 2. Register in `src/core/cli.py._register_operations()`:
@@ -82,6 +88,31 @@ self.register_operation("category", "name", NewOperation)
 ```
 
 3. Follow the pandas-based pattern for CSV processing - avoid raw file operations for the large MetObjects.csv file.
+
+## Help System Requirements
+
+All operations must support comprehensive help functionality:
+
+### **Required Help Support**:
+- **Category-level**: `uv run main.py <category>` and `uv run main.py <category> --help`
+- **Operation-level**: `uv run main.py <category> <operation> --help`
+
+### **Implementation Pattern**:
+```python
+def validate_args(self, args: Dict[str, Any]) -> bool:
+    # ALWAYS handle help first before any other validation
+    if 'help' in args:
+        print(self.get_help())
+        return False
+    # ... rest of validation
+```
+
+### **Help Content Standards**:
+- Clear usage syntax with required/optional arguments
+- Comprehensive description of operation behavior  
+- Practical examples showing common use cases
+- Default values for all optional parameters
+- File path conventions and output directory structure
 
 ## Important Notes
 

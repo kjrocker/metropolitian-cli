@@ -16,6 +16,11 @@ class DepartmentChunker(BaseOperation):
     
     def validate_args(self, args: Dict[str, Any]) -> bool:
         """Validate arguments for department chunking."""
+        # Handle help request
+        if 'help' in args:
+            print(self.get_help())
+            return False
+        
         # Set default input file if not provided
         if 'input' not in args:
             args['input'] = 'data/MetObjects.csv'

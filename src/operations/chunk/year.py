@@ -17,6 +17,11 @@ class YearChunker(BaseOperation):
     
     def validate_args(self, args: Dict[str, Any]) -> bool:
         """Validate arguments for year chunking."""
+        # Handle help request
+        if 'help' in args:
+            print(self.get_help())
+            return False
+        
         # Set default group size if not provided
         if 'size' not in args:
             args['size'] = 100

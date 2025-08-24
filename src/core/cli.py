@@ -42,6 +42,12 @@ class CliManager:
             self._show_help()
             return 0
             
+        # Handle category-level help (e.g., "chunk" or "chunk --help")
+        if len(args) == 1 or (len(args) == 2 and args[1] == '--help'):
+            category = args[0]
+            self._show_category_help(category)
+            return 0
+            
         if len(args) < 2:
             print("Error: Please specify both category and operation")
             self._show_help()
@@ -62,6 +68,11 @@ class CliManager:
         # Parse remaining arguments
         operation_args = args[2:]
         parsed_args = self._parse_args(operation_args)
+        
+        # Handle operation-level help
+        if 'help' in parsed_args:
+            print(operation_instance.get_help())
+            return 0
         
         try:
             if not operation_instance.validate_args(parsed_args):
@@ -113,3 +124,32 @@ class CliManager:
             category, operation = key.split(':')
             operation_class = self.operations[key]
             print(f"  {category} {operation} - {operation_class.__doc__ or 'No description'}")
+    
+    def _show_category_help(self, category: str):
+        """Show help for a specific category."""
+        category_ops = []
+        for key in sorted(self.operations.keys()):
+            cat, operation = key.split(':')
+            if cat == category:
+                operation_class = self.operations[key]
+                category_ops.append((operation, operation_class))
+        
+        if not category_ops:
+            print(f"Error: Unknown category '{category}'")
+            self._show_available_operations()
+            return
+        
+        print(f"Metropolitan Museum CLI Tool - {category.title()} Operations")
+        print(f"\nUsage: met-cli {category} <operation> [options]")
+        print(f"\nAvailable {category} operations:")
+        
+        for operation, operation_class in category_ops:
+            print(f"  {operation} - {operation_class.__doc__ or 'No description'}")
+        
+        print(f"\nFor detailed help on a specific operation, use:")
+        print(f"  met-cli {category} <operation> --help")
+        
+        if category == "chunk":
+            print(f"\nChunk operations split the Metropolitan Museum dataset into smaller,")
+            print(f"more manageable pieces based on different criteria such as size,")
+            print(f"department, artist, or date ranges.")

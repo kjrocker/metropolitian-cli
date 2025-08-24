@@ -16,8 +16,14 @@ class SizeChunker(BaseOperation):
     
     def validate_args(self, args: Dict[str, Any]) -> bool:
         """Validate arguments for size chunking."""
+        # Handle help request
+        if 'help' in args:
+            print(self.get_help())
+            return False
+        
         required = ['records']
         if not self._validate_required_args(args, required):
+            print(self.get_help())
             return False
         
         try:
