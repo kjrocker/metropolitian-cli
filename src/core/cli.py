@@ -25,11 +25,13 @@ class CliManager:
         from ..operations.chunk.department import DepartmentChunker
         from ..operations.chunk.artist import ArtistChunker
         from ..operations.chunk.year import YearChunker
+        from ..operations.query.unique import UniqueQuery
         
         self.register_operation("chunk", "size", SizeChunker)
         self.register_operation("chunk", "department", DepartmentChunker)
         self.register_operation("chunk", "artist", ArtistChunker)
         self.register_operation("chunk", "year", YearChunker)
+        self.register_operation("query", "unique", UniqueQuery)
     
     def register_operation(self, category: str, name: str, operation_class: Type[BaseOperation]):
         """Register an operation class for CLI access."""
@@ -153,3 +155,6 @@ class CliManager:
             print(f"\nChunk operations split the Metropolitan Museum dataset into smaller,")
             print(f"more manageable pieces based on different criteria such as size,")
             print(f"department, artist, or date ranges.")
+        elif category == "query":
+            print(f"\nQuery operations search, filter, and extract specific records from")
+            print(f"the Metropolitan Museum dataset based on various criteria and conditions.")
